@@ -1,0 +1,24 @@
+# ════════════════════════════════════════════════════════════════════
+#  Netlify build settings.
+#
+#  This file overrides whatever is typed into the Netlify UI, so the
+#  deploy works the same no matter what the import screen guesses.
+#  That matters here: Netlify auto-detects a framework and fills in
+#  build settings unless something says otherwise. This says otherwise.
+#
+#  There is no build step — the repo root IS the site.
+# ════════════════════════════════════════════════════════════════════
+
+[build]
+  # The site is served straight from the repo root.
+  publish = "."
+  # Empty on purpose: nothing to compile, bundle or generate.
+  command = ""
+
+# The CMS is not for search engines. admin/index.html also carries a
+# robots meta tag; this is the same instruction at the header level,
+# which crawlers honour for non-HTML requests too.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

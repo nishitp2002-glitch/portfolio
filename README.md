@@ -173,10 +173,9 @@ GitHub shows it exactly once and will not show it again.
 
 **2. Create the Netlify project**
 
-**Add new project → Import an existing project**, pick this repo.
-
-- Build command: none
-- Publish directory: `.`
+**Add new project**, then start from a remote Git repository and pick this
+repo. Leave the build settings alone — `netlify.toml` in the repo root sets
+them, and a config file overrides whatever the import screen guesses.
 
 **3. Install the OAuth provider**
 
@@ -315,13 +314,50 @@ Change those three and the whole site shifts with them.
 
 ## Deploying
 
-It is a static site, so anything works — Netlify, Vercel, Cloudflare Pages,
-GitHub Pages, or plain FTP. Push the folder and point the host at it; there is
-no build step.
+It is a static site with no build step, so any host works. Because you are
+already using Netlify to broker the CMS login, deploying there too is the
+path of least resistance — one account, one project, and the CMS needs no
+extra configuration.
 
-The CMS is not tied to the host. It talks to GitHub directly, so `/admin/`
-behaves the same wherever the site lives — all it needs is the OAuth login from
-*Turning the CMS on* above.
+### On Netlify, from this repo
+
+1. **Add new project** on your Netlify team dashboard, then start from a
+   remote Git repository and pick this repo.
+2. Leave the build settings as they come. `netlify.toml` already sets
+   `publish = "."` and an empty build command, and Netlify's docs are explicit
+   that "the configuration file settings override build settings specified in
+   the UI". Without that file Netlify would try to auto-detect a framework and
+   could invent a build step this site does not have.
+3. Deploy. You get a live URL ending in `netlify.app`.
+4. To replace the generated name with something readable, select **Customize**
+   under your Preview URL.
+
+From then on it is automatic: "future Git push updates to your repository will
+automatically trigger new deployments." So does every save in the CMS, since a
+save is a commit.
+
+### A custom domain
+
+Point your own domain at the project in **Domain management**. Netlify issues
+the HTTPS certificate itself; there is nothing to buy or renew separately.
+
+### Other hosts
+
+Vercel, Cloudflare Pages, GitHub Pages and plain FTP all serve this fine —
+every path in the site is relative, so it survives being served from a
+subdirectory. Two caveats:
+
+- `netlify.toml` is ignored everywhere else. Set the publish directory to the
+  repo root yourself, and leave the build command empty.
+- The CMS login still goes through Netlify (see *Turning the CMS on*), and
+  may need `site_domain` — which is the unverified part flagged there. If the
+  site is not on Netlify, that is the piece most likely to need fiddling.
+
+### Without git, as a one-off
+
+Netlify also takes a plain drag-and-drop of the folder. Quick for showing
+someone, but it is a dead end: no automatic deploys, and the CMS cannot commit
+back to anything. Use the git route for the real site.
 
 ### Before you go live
 
@@ -345,6 +381,7 @@ content/site.json     HOME PAGE CONTENT — start here
 content/cases.json    CASE STUDY CONTENT
 admin/index.html      the CMS page
 admin/config.yml      the CMS fields — must match the JSON keys
+netlify.toml          deploy settings; overrides the Netlify UI
 css/styles.css        all styling, variables at the top
 css/cases.css         case index + detail layouts
 js/content.js         fetches the JSON, then starts the renderers
