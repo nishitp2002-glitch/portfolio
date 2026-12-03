@@ -2,8 +2,9 @@
 #  Decap CMS — the editing screens for this site.
 #
 #  Every field below maps to a key in content/site.json or
-#  content/cases.json. Saving in the CMS commits to this repo, and
-#  Netlify rebuilds. Nothing here changes how the site renders.
+#  content/cases.json. Saving in the CMS commits straight to this
+#  repo, and whatever hosts the site redeploys from the commit.
+#  Nothing here changes how the site renders.
 #
 #  Editing locally instead of through Netlify:
 #    npx decap-server          (in one terminal)
@@ -12,10 +13,35 @@
 #  Decap write straight to these files, with no login.
 # ════════════════════════════════════════════════════════════════════
 
+# ── Backend ───────────────────────────────────────────────────────
+#  GitHub. Anyone who can log in needs push access to the repo, so the
+#  repo's collaborator list IS the editor list — there is no separate
+#  invite system to keep tidy.
+#
+#  GitHub's API needs an OAuth *server* to complete the login; the
+#  browser cannot do it alone. (Decap's serverless PKCE login is
+#  GitLab-only — it is not available for GitHub.) Pick one:
+#
+#  A. Netlify's OAuth provider — the default when base_url is absent,
+#     as it is below. Needs a Netlify site where you register a GitHub
+#     OAuth app under Access control → OAuth. You can still host the
+#     site anywhere; Netlify only brokers the login.
+#
+#  B. Your own OAuth proxy — no Netlify at all. Deploy a small worker
+#     (e.g. github.com/sterlingwes/decap-proxy on Cloudflare), then
+#     uncomment base_url below and point it at the worker's domain:
+#
+#       base_url: https://your-proxy.workers.dev
+#
+#  Either way you create a GitHub OAuth App and set its callback URL
+#  to the provider's /callback. README has the steps.
 backend:
-  name: git-gateway
+  name: github
+  repo: nishitp2002-glitch/portfolio
   branch: main
+  # base_url: https://your-proxy.workers.dev   # option B only
 
+# Editing locally needs none of the above — see the header comment.
 local_backend: true
 
 # Uploads land here unless a field overrides it (several do, below).

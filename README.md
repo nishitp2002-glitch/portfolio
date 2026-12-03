@@ -31,10 +31,11 @@ There are two ways in. They edit the same two files, so use whichever suits.
 
 [Decap CMS](https://decapcms.org) is wired up at `/admin/`: a form for every
 part of the site, with image uploads and no YAML or JSON to type. It commits
-straight to this repo, and Netlify rebuilds. See **Turning the CMS on** below
-for the one-time setup.
+straight to this repo, and whatever hosts the site redeploys from the commit.
+Editors are whoever has push access to the repo. See **Turning the CMS on**
+below for the one-time setup the live site needs.
 
-To use it locally, without Netlify and without a login:
+To use it locally, which needs no setup and no login at all:
 
 ```powershell
 npx decap-server
@@ -141,25 +142,66 @@ per entry in `content/site.json`.
 
 ## Turning the CMS on
 
-`/admin/` works locally right now via `npx decap-server`. To use it on the live
-site, the backend is Netlify's git-gateway, which needs a Netlify account —
-**these steps are yours to do, they cannot be scripted from here:**
+`/admin/` already works on your own machine with no setup at all — see
+*Through the CMS* above. Putting it on the live site takes one more piece.
 
-1. Push this repo to GitHub.
-2. On Netlify: **Add new site → Import an existing project**, pick the repo.
-   Build command: none. Publish directory: `.` (it is a static site).
-3. In the new site: **Site configuration → Identity → Enable Identity**.
-4. Under **Identity → Registration**, set it to **Invite only** — otherwise
-   anyone can sign up and edit the site.
-5. Under **Identity → Services → Git Gateway**, click **Enable Git Gateway**.
-6. Under **Identity → Invite users**, invite your own email address. Accept the
-   emailed invite, set a password, and you land on `/admin/`.
+The backend is **GitHub** (`admin/config.yml`), so the repo's collaborator list
+is the editor list: anyone with push access can log in, and nobody else can.
+There is no separate invite system to keep tidy.
 
-After that, `https://your-site.netlify.app/admin/` is the editor. Saving
-commits to `main` and Netlify redeploys within a minute or so.
+The catch is the login itself. GitHub's API will not complete an OAuth login
+from a browser alone — it needs a small server to exchange the code for a
+token. (Decap does have a serverless PKCE login, but **only for GitLab**; the
+GitHub backend cannot use it.) So pick one of these two.
 
-The `backend.branch` in `admin/config.yml` is `main` — change it if you deploy
-from a different branch.
+### Option A — let Netlify broker the login
+
+Least work, but it does mean a Netlify account. Note that Netlify only handles
+the *login* here; the site itself can be hosted anywhere.
+
+1. Create a GitHub OAuth App: **Settings → Developer settings → OAuth Apps →
+   New OAuth App**. Set **Authorization callback URL** to
+   `https://api.netlify.com/auth/done`.
+2. Create a Netlify site from this repo (build command: none, publish
+   directory: `.`).
+3. In that site: **Site configuration → Access control → OAuth → Install
+   provider**, choose GitHub, and paste the OAuth App's Client ID and Secret.
+
+`admin/config.yml` needs no change for this — with no `base_url`, Decap already
+points at `https://api.netlify.com`.
+
+### Option B — run your own tiny OAuth proxy
+
+No Netlify anywhere. A free Cloudflare Worker is enough.
+
+1. Deploy a proxy — [sterlingwes/decap-proxy](https://github.com/sterlingwes/decap-proxy)
+   is a Worker template built for this.
+2. Create a GitHub OAuth App as above, but set the **Authorization callback
+   URL** to your worker's `/callback`, e.g.
+   `https://your-proxy.workers.dev/callback`. Give the worker the Client ID and
+   Secret as secrets.
+3. Uncomment `base_url` in `admin/config.yml` and point it at the worker:
+
+```yaml
+backend:
+  name: github
+  repo: nishitp2002-glitch/portfolio
+  branch: main
+  base_url: https://your-proxy.workers.dev
+```
+
+### Either way
+
+Saving in the CMS commits straight to `main`, and whatever hosts the site
+redeploys from that commit. Change `branch` in `admin/config.yml` if you deploy
+from somewhere other than `main`.
+
+**If you would rather not run or register anything,** the other route is to go
+back to Netlify Identity: set `backend.name` to `git-gateway`, drop the `repo`
+line, enable Identity + Git Gateway on a Netlify site, set Registration to
+**Invite only**, and invite yourself. That needs the Netlify Identity widget
+back on a page for the invite link to land on — it was removed from
+`index.html` when the backend changed.
 
 ---
 
@@ -241,14 +283,13 @@ Change those three and the whole site shifts with them.
 
 ## Deploying
 
-It is a static site, so anything works — but **the CMS only works on Netlify**,
-because it uses Netlify Identity and git-gateway for the login.
+It is a static site, so anything works — Netlify, Vercel, Cloudflare Pages,
+GitHub Pages, or plain FTP. Push the folder and point the host at it; there is
+no build step.
 
-- **Netlify** — import the repo; see *Turning the CMS on* above
-- **Vercel / GitHub Pages / any host** — the site works fine, but `/admin/`
-  will not log in. Edit `content/*.json` by hand there, or swap
-  `backend: git-gateway` in `admin/config.yml` for Decap's
-  [GitHub backend](https://decapcms.org/docs/backends-overview/)
+The CMS is not tied to the host. It talks to GitHub directly, so `/admin/`
+behaves the same wherever the site lives — all it needs is the OAuth login from
+*Turning the CMS on* above.
 
 ### Before you go live
 
@@ -257,7 +298,8 @@ because it uses Netlify Identity and git-gateway for the login.
 - [ ] Check the `meta` and phase text on each case against what you actually did
 - [ ] Add a `favicon.ico` to the root
 - [ ] Add an `og:image` (1200×630) for link previews
-- [ ] Set Identity to **Invite only** before the site is public
+- [ ] Finish the OAuth step above, or `/admin/` cannot log in on the live site
+- [ ] Check who has push access to the repo — that is exactly who can edit
 
 ---
 
@@ -290,8 +332,7 @@ renderers to run once it lands — that is the whole wiring.
 
 - Fonts load from Google Fonts (Archivo + Inter). To self-host, download them
   and swap the `<link>` in each HTML file for a local `@font-face`.
-- `index.html` loads the Netlify Identity widget so the CMS invite link works
-  when it lands on the home page. Remove that block and `/admin/` still works;
-  only the invite hand-off stops.
+- The public pages load no CMS code at all — `/admin/` is the only page that
+  pulls Decap, so visitors never download it.
 - Tested at 1280px and 375px. Breakpoints: 980px (nav), 900px (about),
   860px (case studies), 760px (process), 720px (services, stats).

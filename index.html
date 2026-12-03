@@ -288,22 +288,6 @@
   </div>
 </footer>
 
-<!-- Netlify Identity — makes the CMS invite link work when it lands here.
-     Remove these three lines and /admin/ still works; only the invite
-     hand-off stops. -->
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-<script>
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on('init', function (user) {
-      if (!user) {
-        window.netlifyIdentity.on('login', function () {
-          document.location.href = '/admin/';
-        });
-      }
-    });
-  }
-</script>
-
 <script>window.PATH_BASE = '';</script>
 <script src="js/content.js"></script>
 <script>bootPage(['site'], ['js/main.js']);</script>
