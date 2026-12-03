@@ -1,0 +1,249 @@
+# ════════════════════════════════════════════════════════════════════
+#  Decap CMS — the editing screens for this site.
+#
+#  Every field below maps to a key in content/site.json or
+#  content/cases.json. Saving in the CMS commits to this repo, and
+#  Netlify rebuilds. Nothing here changes how the site renders.
+#
+#  Editing locally instead of through Netlify:
+#    npx decap-server          (in one terminal)
+#    python -m http.server 5173  (in another)
+#  then open http://localhost:5173/admin/ — local_backend below makes
+#  Decap write straight to these files, with no login.
+# ════════════════════════════════════════════════════════════════════
+
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+# Uploads land here unless a field overrides it (several do, below).
+media_folder: assets/img
+public_folder: assets/img
+
+publish_mode: simple
+
+collections:
+
+  # ──────────────────────────────────────────────────────────────────
+  #  HOME PAGE — content/site.json
+  # ──────────────────────────────────────────────────────────────────
+  - name: home
+    label: Home page
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Home page content
+        file: content/site.json
+        format: json
+        description: >-
+          Everything on the home page that repeats: the links, the chip
+          marquee, the services list, the work, the stats and the process.
+        fields:
+
+          - label: Links
+            name: links
+            widget: object
+            hint: Used everywhere on the site — set each one once, here.
+            fields:
+              - { label: Email, name: email, widget: string }
+              - { label: Dribbble, name: dribbble, widget: string }
+              - { label: Behance, name: behance, widget: string }
+              - { label: Instagram, name: instagram, widget: string }
+              - { label: LinkedIn, name: linkedin, widget: string }
+
+          - label: Chips marquee
+            name: clients
+            widget: list
+            hint: The scrolling strip under the intro. Short, uppercase.
+            field: { label: Chip, name: chip, widget: string }
+
+          - label: Services — "What I Do"
+            name: services
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: One-line description, name: desc, widget: string }
+
+          - label: Work
+            name: projects
+            widget: list
+            summary: '{{fields.title}} — {{fields.cat}}'
+            hint: >-
+              Tick "Featured" and the project becomes a large alternating
+              block; everything else becomes a card in the grid below it.
+            fields:
+              - { label: Featured, name: featured, widget: boolean, default: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Client, name: client, widget: string, required: false, hint: 'Featured projects only.' }
+              - { label: Category, name: cat, widget: string }
+              - { label: Year, name: year, widget: string }
+              - { label: Metric, name: metric, widget: string, required: false, hint: 'e.g. 3M+' }
+              - { label: Metric label, name: metricLabel, widget: string, required: false, hint: 'e.g. LEARNERS' }
+              - { label: Blurb, name: blurb, widget: text, required: false, hint: 'Featured projects only — grid cards do not show it.' }
+              - label: Image
+                name: img
+                widget: image
+                required: false
+                media_folder: /assets/work
+                public_folder: assets/work
+                hint: 1200×900 or larger. Leave empty for a gradient placeholder.
+              - label: Strip thumbnail
+                name: thumb
+                widget: image
+                required: false
+                media_folder: /assets/work/thumb
+                public_folder: assets/work/thumb
+                hint: 400×300 — used by the hero strip only.
+              - { label: Gradient tone, name: tone, widget: number, value_type: int, required: false, hint: 'Hue 0–360 for the fallback gradient.' }
+              - { label: Link, name: href, widget: string, required: false }
+
+          - label: Creative — concepts & explorations
+            name: creative
+            widget: list
+            summary: '{{fields.title}}'
+            hint: Empty this list and the whole Creative section removes itself.
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Category, name: cat, widget: string, default: Dribbble }
+              - label: Image
+                name: img
+                widget: image
+                required: false
+                media_folder: /assets/work/dribbble
+                public_folder: assets/work/dribbble
+              - { label: Gradient tone, name: tone, widget: number, value_type: int, required: false }
+              - { label: Link, name: href, widget: string, required: false, hint: 'Leave empty and the card links to your Dribbble profile.' }
+
+          - label: Stats
+            name: stats
+            widget: list
+            summary: '{{fields.value}}{{fields.suffix}} — {{fields.label}}'
+            hint: These count up when scrolled into view.
+            fields:
+              - { label: Number, name: value, widget: number, value_type: int }
+              - { label: Suffix, name: suffix, widget: string, required: false, hint: 'e.g. K+ or +' }
+              - { label: Label, name: label, widget: string }
+
+          - label: Process
+            name: process
+            widget: list
+            summary: '{{fields.n}} {{fields.title}}'
+            fields:
+              - { label: Number, name: n, widget: string, hint: '01, 02, 03…' }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+
+  # ──────────────────────────────────────────────────────────────────
+  #  CASE STUDIES — content/cases.json
+  # ──────────────────────────────────────────────────────────────────
+  - name: cases
+    label: Case studies
+    editor: { preview: false }
+    files:
+      - name: cases
+        label: Case studies
+        file: content/cases.json
+        format: json
+        description: >-
+          Drives both the index at /cases and every detail page. Adding a
+          case here also needs a copy of any file in cases/ with CASE_SLUG
+          changed to the new slug — that is the only per-case HTML.
+        fields:
+
+          - label: Groups
+            name: groups
+            widget: list
+            summary: '{{fields.label}}'
+            hint: The sections on the case index, in the order they appear.
+            fields:
+              - { label: ID, name: id, widget: string, hint: 'Lowercase, no spaces. Each case points at this.' }
+              - { label: Label, name: label, widget: string }
+              - { label: Note, name: note, widget: string }
+
+          - label: Cases
+            name: items
+            widget: list
+            summary: '{{fields.title}} ({{fields.group}})'
+            fields:
+              - { label: Slug, name: slug, widget: string, hint: 'The URL — cases/<slug>.html. Changing it needs the file in cases/ renamed too.' }
+              - { label: Group ID, name: group, widget: string, hint: 'Must match one of the group IDs above.' }
+              - { label: Tag, name: tag, widget: string, hint: 'The small chip on the card.' }
+              - { label: Title, name: title, widget: string }
+              - { label: Client, name: client, widget: string }
+              - { label: Year, name: year, widget: string }
+              - { label: Live URL, name: live, widget: string, required: false }
+              - { label: Pane colour, name: pane, widget: color, hint: "The card background — take it from the client's own brand." }
+              - label: Hero image
+                name: img
+                widget: image
+                required: false
+                media_folder: /assets/cases
+                public_folder: assets/cases
+                hint: 2400×1500 (16:10). Renders at 1100px on a 2× screen.
+              - label: Card image
+                name: thumb
+                widget: image
+                required: false
+                media_folder: /assets/cases/thumb
+                public_folder: assets/cases/thumb
+                hint: 1200×750 (16:10). Leave empty to fall back to the hero image.
+              - { label: Summary, name: summary, widget: text, hint: 'Two lines on the card, and the intro on the detail page.' }
+
+              - label: Meta
+                name: meta
+                widget: object
+                fields:
+                  - { label: Role, name: role, widget: string }
+                  - { label: Type, name: type, widget: string }
+                  - { label: Tools, name: tools, widget: string }
+
+              - { label: The problem, name: problem, widget: text }
+
+              - label: Phases
+                name: phases
+                widget: list
+                summary: '{{fields.n}} {{fields.title}}'
+                hint: Four of them — Discover, Define, Design, Deliver.
+                fields:
+                  - { label: Number, name: n, widget: string }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+                  - label: Points
+                    name: points
+                    widget: list
+                    field: { label: Point, name: point, widget: string }
+
+              - label: Results
+                name: results
+                widget: object
+                hint: >-
+                  The figures are taken from the live sites, not from the design
+                  work — the source line under them has to say so. Tick
+                  Placeholder for a case not written up yet.
+                fields:
+                  - { label: Placeholder, name: placeholder, widget: boolean, default: false, required: false }
+                  - label: Figures
+                    name: figures
+                    widget: list
+                    required: false
+                    summary: '{{fields.value}} — {{fields.label}}'
+                    fields:
+                      - { label: Value, name: value, widget: string }
+                      - { label: Label, name: label, widget: string }
+                  - { label: Text, name: text, widget: text }
+                  - { label: Source line, name: source, widget: string, required: false }
+
+              - label: If I had more time
+                name: more
+                widget: list
+                required: false
+                field: { label: Item, name: item, widget: string }
+
+              - label: What I would measure
+                name: metrics
+                widget: list
+                required: false
+                field: { label: Item, name: item, widget: string }

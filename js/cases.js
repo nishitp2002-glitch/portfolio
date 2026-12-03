@@ -1,9 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════
    cases.js — renders both the index (cases.html) and every detail
-   page (cases/<slug>.html) from js/cases-data.js.
+   page (cases/<slug>.html) from content/cases.json.
 
    You should not need to edit this file. Content lives in
-   js/cases-data.js.
+   content/cases.json.
 
    Each page sets two globals before loading this script:
      window.PATH_BASE  '' on the index, '../' inside cases/
@@ -91,7 +91,7 @@
     if (idx < 0) {
       root.innerHTML = '<div class="wrap csec">' +
         '<h1 class="cdetail__title">Not found</h1>' +
-        '<p class="cprose">No case matches "' + esc(slug) + '" in js/cases-data.js.</p>' +
+        '<p class="cprose">No case matches "' + esc(slug) + '" in content/cases.json.</p>' +
         '<p class="cvisit"><a class="pill" href="' + BASE + 'cases.html">' +
         '<span class="pill__arrow">↗</span> All case studies</a></p></div>';
       return;

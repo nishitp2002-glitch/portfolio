@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    main.js — rendering + interaction
-   You should not need to edit this file. Content lives in data.js.
+   You should not need to edit this file. Content lives in content/site.json.
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -155,7 +155,7 @@
       if (href) a.setAttribute('href', href);
     });
 
-    // one source of truth for the address: links.email in data.js
+    // one source of truth for the address: links.email in content/site.json
     if (L.email) {
       document.querySelectorAll('[data-email]').forEach(function (a) {
         a.setAttribute('href', 'mailto:' + L.email);

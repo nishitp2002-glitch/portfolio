@@ -61,7 +61,7 @@
 
 <main id="top" class="cpage">
 
-  <!-- the whole case renders here from js/cases-data.js -->
+  <!-- the whole case renders here from content/cases.json -->
   <article id="caseDetail"></article>
 
   <section class="contact" id="contact">
@@ -105,9 +105,7 @@
 </footer>
 
 <script>window.PATH_BASE = '../'; window.CASE_SLUG = 'love-sweat-fitness';</script>
-<script src="../js/data.js"></script>
-<script src="../js/cases-data.js"></script>
-<script src="../js/cases.js"></script>
-<script src="../js/main.js"></script>
+<script src="../js/content.js"></script>
+<script>bootPage(['site', 'cases'], ['js/cases.js', 'js/main.js']);</script>
 </body>
 </html>
