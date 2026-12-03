@@ -130,9 +130,9 @@ as first-person claims, so they should be true ones.
 Search for `EDIT ME` — page title, headline, positioning statement, bio and
 portrait.
 
-**Still placeholder:** the city in the about caption ("Your City") and the
-price line in the contact section. Both are visible on the page, so replace
-them before sending the link to anyone.
+**Still placeholder:** the price line in the contact section
+("Projects from $X,XXX"). It is visible on the page, so replace it before
+sending the link to anyone.
 
 **Note on the year:** the footer uses `Math.max(currentYear, 2027)`, so it
 shows 2027 now and follows the calendar from 2028 onward. Project years are set
@@ -368,7 +368,7 @@ back to anything. Use the git route for the real site.
 
 ### Before you go live
 
-- [ ] Replace "Your City" and the price line in `index.html`
+- [ ] Replace the price line in `index.html`
 - [ ] Swap the portrait for a proper headshot if you have one
 - [ ] Check the `meta` and phase text on each case against what you actually did
 - [ ] Add a `favicon.ico` to the root
