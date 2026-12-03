@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- ══ EDIT ME: page title + description ══════════════════════════ -->
+<title>Mansi Chaniyara — Product &amp; Web App Designer</title>
+<meta name="description" content="Product and web app designer behind Alfa IELTS, Alfa PTE and Alfa LANGUAGECERT — exam-prep platforms used by millions of learners." />
+<meta name="theme-color" content="#1C110C" />
+
+<meta property="og:title" content="Mansi Chaniyara — Product &amp; Web App Designer" />
+<meta property="og:description" content="Exam-prep platforms, mobile apps and design systems — Alfa IELTS, Alfa PTE, Alfa LANGUAGECERT." />
+<meta property="og:type" content="website" />
+
+<!-- inline favicon — swap for your own favicon.ico when you have one -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23190F0A'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='19' font-weight='bold' fill='%23E3A85C' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@300..600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+<!-- grain + cursor -->
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+<!-- ─────────────────────────── LOADER ─────────────────────────── -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__word">MANSI</span>
+    <span class="loader__num"><i id="loadNum">0</i>%</span>
+  </div>
+  <div class="loader__bar"><i id="loadBar"></i></div>
+</div>
+
+<!-- ─────────────────────────── NAV ────────────────────────────── -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo">Mansi<span>.</span></a>
+
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#services">Services</a>
+    <a href="#work">Selected Work</a>
+    <a href="#creative">Creative</a>
+    <a href="#about">About</a>
+    <a href="#philosophy">Process</a>
+  </nav>
+
+  <a href="#contact" class="pill pill--nav"><span class="pill__arrow">↗</span> Work with me</a>
+
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
+
+<!-- mobile menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__list">
+    <a href="#services"><em>01</em> Services</a>
+    <a href="#work"><em>02</em> Selected Work</a>
+    <a href="#creative"><em>03</em> Creative</a>
+    <a href="#about"><em>04</em> About</a>
+    <a href="#philosophy"><em>05</em> Process</a>
+    <a href="#contact"><em>06</em> Contact</a>
+  </div>
+  <div class="menu__foot">
+    <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>
+    <span>Available for new work</span>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- ─────────────────────────── HERO ───────────────────────────── -->
+<section class="hero">
+  <div class="hero__bloom" aria-hidden="true"></div>
+  <div class="hero__arc" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <!-- ══ EDIT ME: your headline ══ -->
+    <h1 class="hero__title">
+      <span class="ln"><span>DESIGN FOR THE</span></span>
+      <span class="ln"><span>PLATFORMS PEOPLE</span></span>
+      <span class="ln"><span class="grad">LEARN ON</span></span>
+    </h1>
+
+    <p class="hero__kicker" data-reveal data-delay="900">PRODUCT. WEB. MOBILE.</p>
+  </div>
+
+  <a href="#intro" class="hero__scroll" data-reveal data-delay="1100">
+    <span>Scroll</span><i></i>
+  </a>
+
+  <!-- auto-filled thumbnail strip -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip__track" id="stripTrack"></div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── INTRO ──────────────────────────── -->
+<section class="intro" id="intro">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Studio</p>
+    <!-- ══ EDIT ME: your positioning statement ══ -->
+    <p class="intro__text" data-reveal data-delay="100">
+      I design <em>exam-prep platforms and web apps</em> — timed test engines,
+      AI scoring, performance analytics and the mobile apps beside them.
+      Three live products, millions of learners, one design system at a time.
+    </p>
+  </div>
+
+  <div class="chips" aria-label="Clients and collaborators">
+    <div class="chips__track" id="chipTrack"></div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── SERVICES ───────────────────────── -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="services__head">
+      <div>
+        <h2 class="display" data-reveal>WHAT I DO</h2>
+        <p class="sub" data-reveal data-delay="80">Six disciplines. One point of view.</p>
+      </div>
+      <a href="#contact" class="pill pill--dark" data-reveal data-delay="160"><span class="pill__arrow">↗</span> Start a project</a>
+    </div>
+
+    <ul class="svc" id="svcList"></ul>
+  </div>
+</section>
+
+<!-- ─────────────────────────── WORK ───────────────────────────── -->
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="work__head">
+      <p class="eyebrow" data-reveal>Selected Work</p>
+      <h2 class="display display--lg" data-reveal data-delay="80">PROOF,<br>NOT PROMISES.</h2>
+    </div>
+  </div>
+
+  <!-- featured case studies -->
+  <div class="cases" id="caseList"></div>
+
+  <!-- smaller grid -->
+  <div class="wrap">
+    <div class="grid" id="gridList"></div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── CREATIVE ──────────────────────── -->
+<section class="work creative" id="creative">
+  <div class="wrap">
+    <div class="creative__head">
+      <div>
+        <p class="eyebrow" data-reveal>Creative</p>
+        <h2 class="display" data-reveal data-delay="80">CONCEPTS &amp;<br>EXPLORATIONS</h2>
+      </div>
+      <a class="pill" data-link="dribbble" href="https://dribbble.com/Mansi_chaniyara"
+         target="_blank" rel="noopener" data-reveal data-delay="160">
+        <span class="pill__arrow">↗</span> See all on Dribbble
+      </a>
+    </div>
+
+    <div class="grid" id="creativeList"></div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── STATS ──────────────────────────── -->
+<section class="stats">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--center" data-reveal>Measurable impact</p>
+    <div class="stats__row" id="statRow"></div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── PHILOSOPHY ─────────────────────── -->
+<section class="philo" id="philosophy">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>The Process</p>
+    <div class="philo__rows" id="philoRows"></div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── ABOUT ──────────────────────────── -->
+<section class="about" id="about">
+  <div class="wrap about__grid">
+
+    <div class="about__media" data-reveal>
+      <!-- ══ EDIT ME: drop a portrait at assets/img/portrait.jpg ══ -->
+      <div class="ph ph--portrait" data-img="assets/img/portrait.jpg">
+        <span class="ph__label">YOUR<br>PORTRAIT</span>
+      </div>
+      <p class="about__caption">Currently based in <em>Your City</em> — working worldwide.</p>
+    </div>
+
+    <div class="about__body">
+      <p class="eyebrow" data-reveal>About</p>
+      <!-- ══ EDIT ME: your bio ══ -->
+      <h2 class="display" data-reveal data-delay="80">HI, I AM <span class="grad">MANSI CHANIYARA</span>.</h2>
+      <p class="about__p" data-reveal data-delay="140">
+        I design product interfaces for English-proficiency testing — Alfa IELTS,
+        Alfa PTE and Alfa LANGUAGECERT. Four modules, dozens of question types,
+        timed conditions, AI scoring and analytics, all of it designed to stay
+        calm for someone who is already nervous.
+      </p>
+      <p class="about__p" data-reveal data-delay="200">
+        The same work runs on web and on the Android and iOS apps, so the system
+        has to hold up from a 1440px dashboard down to a phone on a bus. Between
+        briefs I publish concept work on Dribbble to keep the visual muscle warm.
+      </p>
+
+      <div class="about__cols">
+        <div data-reveal data-delay="260">
+          <h3>Capabilities</h3>
+          <ul class="tick">
+            <li>Web app &amp; product UI</li>
+            <li>EdTech / exam-prep UX</li>
+            <li>Mobile app design (Android &amp; iOS)</li>
+            <li>Design systems &amp; components</li>
+            <li>Landing pages &amp; art direction</li>
+          </ul>
+        </div>
+        <div data-reveal data-delay="320">
+          <h3>Toolkit</h3>
+          <ul class="tick">
+            <li>Figma, Illustrator, Photoshop</li>
+            <li>After Effects, Lottie</li>
+            <li>HTML, CSS, JavaScript</li>
+            <li>Design tokens &amp; handoff specs</li>
+            <li>Dribbble, Behance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────── CONTACT ────────────────────────── -->
+<section class="contact" id="contact">
+  <div class="contact__bloom" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow eyebrow--center" data-reveal>Open for 2026 projects</p>
+
+    <h2 class="contact__title" data-reveal data-delay="80">
+      <span class="ln"><span>LET US MAKE</span></span>
+      <span class="ln"><span class="grad">SOMETHING GOOD</span></span>
+    </h2>
+
+    <!-- ══ EDIT ME: your email ══ -->
+    <a href="mailto:hello@yourdomain.com" class="contact__mail" data-reveal data-delay="160">
+      hello@yourdomain.com
+    </a>
+
+    <div class="contact__meta" data-reveal data-delay="220">
+      <span>Typical reply time — under 24h</span>
+      <span class="dot"></span>
+      <span>Projects from $X,XXX</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─────────────────────────── FOOTER ─────────────────────────── -->
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <a href="#top" class="nav__logo">Mansi<span>.</span></a>
+
+    <nav class="foot__links" aria-label="Social">
+      <!-- ══ EDIT ME: your links ══ -->
+      <a href="https://dribbble.com/Mansi_chaniyara" data-link="dribbble" target="_blank" rel="noopener">Dribbble</a>
+      <a href="#" data-link="behance" target="_blank" rel="noopener">Behance</a>
+      <a href="#" data-link="instagram" target="_blank" rel="noopener">Instagram</a>
+      <a href="#" data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+
+    <p class="foot__copy">© <span id="yr">2026</span> Mansi Chaniyara. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

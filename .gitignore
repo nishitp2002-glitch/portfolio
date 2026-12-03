@@ -1,0 +1,25 @@
+# ── OS cruft ────────────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ── Editors ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*~
+
+# ── Node / Astro (for when the build step arrives) ───────────
+node_modules/
+dist/
+.astro/
+.netlify/
+.cache/
+
+# ── Secrets — never commit these ────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Claude Code local settings (machine-specific) ───────────
+.claude/settings.local.json
