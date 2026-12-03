@@ -130,9 +130,9 @@ as first-person claims, so they should be true ones.
 Search for `EDIT ME` — page title, headline, positioning statement, bio and
 portrait.
 
-**Still placeholder:** the city in the about caption, the price line in the
-contact section, and the portrait (`assets/img/portrait.jpg` — the only 404 on
-the page; the about block falls back to a placeholder until it exists).
+**Still placeholder:** the city in the about caption ("Your City") and the
+price line in the contact section. Both are visible on the page, so replace
+them before sending the link to anyone.
 
 **Note on the year:** the footer uses `Math.max(currentYear, 2027)`, so it
 shows 2027 now and follows the calendar from 2028 onward. Project years are set
@@ -274,8 +274,15 @@ cases carry no `thumb` and fall back to their full image.
 that site refuses automated screenshot tools, so it was not re-shot. Replace it
 with your own 2400×1500 screenshot when you get a chance.
 
-For the portrait, save it as `assets/img/portrait.jpg` — it is picked up
-automatically. Around 1000×1250 works well.
+**The portrait.** `assets/img/portrait.jpg` is 1000×1250 (4:5, the exact
+ratio of the slot), cropped and downscaled from a photo on the
+[@inframe.mansi](https://www.instagram.com/inframe.mansi/) Instagram post of
+10 November 2026. The Instagram *profile* picture is only 150×150 and is far
+too small for this slot — the post images are the usable ones.
+
+It is a personal photo rather than a studio headshot. To swap it, drop any
+image of at least 1000×1250 at the same path; the about block picks it up
+automatically and falls back to a gradient placeholder if the file is missing.
 
 Export as WebP at ~80% quality (72 is plenty for the thumbnails).
 
@@ -361,8 +368,8 @@ back to anything. Use the git route for the real site.
 
 ### Before you go live
 
-- [ ] Add the portrait at `assets/img/portrait.jpg`
-- [ ] Replace the city and the price line in `index.html`
+- [ ] Replace "Your City" and the price line in `index.html`
+- [ ] Swap the portrait for a proper headshot if you have one
 - [ ] Check the `meta` and phase text on each case against what you actually did
 - [ ] Add a `favicon.ico` to the root
 - [ ] Add an `og:image` (1200×630) for link previews
