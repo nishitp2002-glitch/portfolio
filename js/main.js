@@ -154,6 +154,14 @@
       var href = L[a.getAttribute('data-link')];
       if (href) a.setAttribute('href', href);
     });
+
+    // one source of truth for the address: links.email in data.js
+    if (L.email) {
+      document.querySelectorAll('[data-email]').forEach(function (a) {
+        a.setAttribute('href', 'mailto:' + L.email);
+        a.textContent = L.email;
+      });
+    }
   })();
 
   /* ═════════ STATS ═════════ */
@@ -379,7 +387,7 @@
   /* ═════════ FOOTER YEAR ═════════ */
   (function year() {
     var el = $('#yr');
-    if (el) el.textContent = new Date().getFullYear();
+    if (el) el.textContent = Math.max(new Date().getFullYear(), 2027);
   })();
 
 })();

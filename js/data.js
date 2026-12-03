@@ -12,10 +12,11 @@ window.SITE = {
 
   /* ── Profile links used across the site ── */
   links: {
+    email:     'mansi.chaniyara24122002@gmail.com',
     dribbble:  'https://dribbble.com/Mansi_chaniyara',
-    instagram: '#',
-    linkedin:  '#',
-    behance:   '#'
+    behance:   'https://www.behance.net/mansichaniyara',
+    instagram: 'https://www.instagram.com/inframe.mansi',
+    linkedin:  'https://www.linkedin.com/in/mansi-chaniyara-4ab155358/'
   },
 
   /* ── Marquee of products, platforms and brands ── */
@@ -48,7 +49,7 @@ window.SITE = {
       title: 'ALFA IELTS',
       client: 'Alfa Pty Ltd',
       cat: 'Web App / EdTech Platform',
-      year: '2026',
+      year: '2027',
       metric: '3M+',
       metricLabel: 'LEARNERS',
       blurb: 'An AI-powered IELTS preparation platform covering all four modules — timed full and sectional mock tests, AI band scoring on Writing and Speaking, AI-avatar speaking practice, certified-trainer feedback and module-wise analytics, on one account across web and app.',
@@ -61,7 +62,7 @@ window.SITE = {
       title: 'ALFA PTE',
       client: 'Alfa Pty Ltd',
       cat: 'Web App / PTE Academic &amp; Core',
-      year: '2026',
+      year: '2027',
       metric: '200+',
       metricLabel: 'MOCK TESTS',
       blurb: 'Mock-test and preparation experience for PTE Academic and PTE Core — full and sectional tests, a build-your-own test mode, instant AI scoring mapped to the real PTE criteria, and section-level score reporting against CLB targets.',
@@ -74,7 +75,7 @@ window.SITE = {
       title: 'ALFA LANGUAGECERT',
       client: 'Alfa Pty Ltd',
       cat: 'Web App / Practice Platform',
-      year: '2026',
+      year: '2027',
       metric: '50K+',
       metricLabel: 'TESTS COMPLETED',
       blurb: 'A practice-test platform for LANGUAGECERT Academic and Academic SELT: real exam simulation under timed conditions, instant feedback, performance tracking, exam vouchers, and a separate product for institutes running preparation at scale.',
@@ -87,7 +88,7 @@ window.SITE = {
       title: 'ALFA IELTS APP',
       client: 'Alfa Pty Ltd — Google Play',
       cat: 'Mobile App / Android &amp; iOS',
-      year: '2026',
+      year: '2027',
       metric: '50K+',
       metricLabel: 'PLAY STORE DOWNLOADS',
       blurb: 'The mobile side of Alfa IELTS — 10,000+ practice questions, full and sectional mock tests, AI plus community scoring, personalised study plans around a target band and exam date, dark mode and offline practice. Rated 4.4 across 242 reviews.',
@@ -96,12 +97,12 @@ window.SITE = {
       href: 'https://play.google.com/store/apps/details?id=com.bitnet.alfaielts'
     },
 
-    { featured: false, title: 'IELTS PRACTICE APP',   cat: 'Landing Page',       year: '2026', img: 'assets/work/ielts-practice-app.webp', thumb: 'assets/work/thumb/ielts-practice-app.webp', tone: 206, href: 'https://alfaielts.com/ielts-practice-app' },
-    { featured: false, title: 'IELTS MOCK TEST',      cat: 'Product Page',       year: '2026', img: 'assets/work/ielts-mock-test.webp', thumb: 'assets/work/thumb/ielts-mock-test.webp', tone: 222, href: 'https://alfaielts.com/mock-test' },
-    { featured: false, title: 'IELTS SPEAKING',       cat: 'Module Format Page', year: '2026', img: 'assets/work/ielts-speaking.webp', thumb: 'assets/work/thumb/ielts-speaking.webp', tone: 190, href: 'https://alfaielts.com/test-types/ielts-academic-test/speaking' },
-    { featured: false, title: 'PTE CORE MOCK TEST',   cat: 'Mock Test Hub',      year: '2026', img: 'assets/work/pte-core-mock-test.webp', thumb: 'assets/work/thumb/pte-core-mock-test.webp', tone: 158, href: 'https://alfapte.com/pte-core-mock-test' },
-    { featured: false, title: 'PTE EXAM STRUCTURE',   cat: 'Preparation Guide',  year: '2026', img: 'assets/work/pte-exam-structure.webp', thumb: 'assets/work/thumb/pte-exam-structure.webp', tone: 142, href: 'https://alfapte.com/pte-academic-exam-structure' },
-    { featured: false, title: 'LANGUAGECERT MOCKS',   cat: 'Mock Test Hub',      year: '2026', img: 'assets/work/languagecert-mocks.webp', thumb: 'assets/work/thumb/languagecert-mocks.webp', tone: 282, href: 'https://alfalanguagecert.com/mock-test' }
+    { featured: false, title: 'IELTS PRACTICE APP',   cat: 'Landing Page',       year: '2027', img: 'assets/work/ielts-practice-app.webp', thumb: 'assets/work/thumb/ielts-practice-app.webp', tone: 206, href: 'https://alfaielts.com/ielts-practice-app' },
+    { featured: false, title: 'IELTS MOCK TEST',      cat: 'Product Page',       year: '2027', img: 'assets/work/ielts-mock-test.webp', thumb: 'assets/work/thumb/ielts-mock-test.webp', tone: 222, href: 'https://alfaielts.com/mock-test' },
+    { featured: false, title: 'IELTS SPEAKING',       cat: 'Module Format Page', year: '2027', img: 'assets/work/ielts-speaking.webp', thumb: 'assets/work/thumb/ielts-speaking.webp', tone: 190, href: 'https://alfaielts.com/test-types/ielts-academic-test/speaking' },
+    { featured: false, title: 'PTE CORE MOCK TEST',   cat: 'Mock Test Hub',      year: '2027', img: 'assets/work/pte-core-mock-test.webp', thumb: 'assets/work/thumb/pte-core-mock-test.webp', tone: 158, href: 'https://alfapte.com/pte-core-mock-test' },
+    { featured: false, title: 'PTE EXAM STRUCTURE',   cat: 'Preparation Guide',  year: '2027', img: 'assets/work/pte-exam-structure.webp', thumb: 'assets/work/thumb/pte-exam-structure.webp', tone: 142, href: 'https://alfapte.com/pte-academic-exam-structure' },
+    { featured: false, title: 'LANGUAGECERT MOCKS',   cat: 'Mock Test Hub',      year: '2027', img: 'assets/work/languagecert-mocks.webp', thumb: 'assets/work/thumb/languagecert-mocks.webp', tone: 282, href: 'https://alfalanguagecert.com/mock-test' }
   ],
 
   /* ── Creative / concept work. Rendered in its own section.
@@ -144,7 +145,7 @@ window.SITE = {
   stats: [
     { value: 3,  suffix: '',   label: 'Live exam-prep platforms' },
     { value: 50, suffix: 'K+', label: 'Google Play downloads' },
-    { value: 15, suffix: '+',  label: 'Published design concepts' }
+    { value: 25, suffix: '+',  label: 'Published design concepts' }
   ],
 
   /* ── Process / philosophy rows ── */
