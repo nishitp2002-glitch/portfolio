@@ -18,23 +18,23 @@
 #  repo's collaborator list IS the editor list — there is no separate
 #  invite system to keep tidy.
 #
-#  GitHub's API needs an OAuth *server* to complete the login; the
-#  browser cannot do it alone. (Decap's serverless PKCE login is
-#  GitLab-only — it is not available for GitHub.) Pick one:
+#  GitHub's API needs a server to sign the OAuth request; the browser
+#  cannot do it alone. (Decap's serverless PKCE login is GitLab-only —
+#  the GitHub backend cannot use it.) Netlify runs that server, and is
+#  the default when base_url is absent, as it is here.
 #
-#  A. Netlify's OAuth provider — the default when base_url is absent,
-#     as it is below. Needs a Netlify site where you register a GitHub
-#     OAuth app under Access control → OAuth. You can still host the
-#     site anywhere; Netlify only brokers the login.
+#  Setup, once, per README:
+#    1. GitHub OAuth App, callback https://api.netlify.com/auth/done
+#    2. A Netlify project from this repo
+#    3. Project configuration > Security > OAuth > Install Provider,
+#       with the OAuth App's Client ID and Secret
 #
-#  B. Your own OAuth proxy — no Netlify at all. Deploy a small worker
-#     (e.g. github.com/sterlingwes/decap-proxy on Cloudflare), then
-#     uncomment base_url below and point it at the worker's domain:
+#  Hosting the site somewhere other than Netlify may additionally need
+#  site_domain: your-project.netlify.app — see the README caveat.
 #
-#       base_url: https://your-proxy.workers.dev
-#
-#  Either way you create a GitHub OAuth App and set its callback URL
-#  to the provider's /callback. README has the steps.
+#  To run the OAuth exchange yourself instead of on Netlify, deploy a
+#  proxy (e.g. github.com/sterlingwes/decap-proxy) and set:
+#    base_url: https://your-proxy.workers.dev
 backend:
   name: github
   repo: nishitp2002-glitch/portfolio

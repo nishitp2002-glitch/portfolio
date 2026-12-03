@@ -149,59 +149,91 @@ The backend is **GitHub** (`admin/config.yml`), so the repo's collaborator list
 is the editor list: anyone with push access can log in, and nobody else can.
 There is no separate invite system to keep tidy.
 
-The catch is the login itself. GitHub's API will not complete an OAuth login
-from a browser alone — it needs a small server to exchange the code for a
-token. (Decap does have a serverless PKCE login, but **only for GitLab**; the
-GitHub backend cannot use it.) So pick one of these two.
+The catch is the login. GitHub will not complete an OAuth login from a browser
+alone — it needs a server to sign the request. (Decap does have a serverless
+PKCE login, but **only for GitLab**; the GitHub backend cannot use it.) Netlify
+runs that server for you, which is the route set up below.
 
-### Option A — let Netlify broker the login
+### The steps
 
-Least work, but it does mean a Netlify account. Note that Netlify only handles
-the *login* here; the site itself can be hosted anywhere.
+You need a GitHub OAuth App and a Netlify project. Both are free to create.
+Do them in this order, because step 3 needs the values from step 1.
 
-1. Create a GitHub OAuth App: **Settings → Developer settings → OAuth Apps →
-   New OAuth App**. Set **Authorization callback URL** to
-   `https://api.netlify.com/auth/done`.
-2. Create a Netlify site from this repo (build command: none, publish
-   directory: `.`).
-3. In that site: **Site configuration → Access control → OAuth → Install
-   provider**, choose GitHub, and paste the OAuth App's Client ID and Secret.
+**1. Register a GitHub OAuth App**
 
-`admin/config.yml` needs no change for this — with no `base_url`, Decap already
-points at `https://api.netlify.com`.
+Go to GitHub **Settings → Developer Settings → OAuth Apps → Register a new
+application**.
 
-### Option B — run your own tiny OAuth proxy
+- **Authorization callback URL:** `https://api.netlify.com/auth/done`
+- Everything else can be whatever you like — the name and homepage are only
+  shown on the consent screen.
 
-No Netlify anywhere. A free Cloudflare Worker is enough.
+Copy the **Client ID**. Then generate a **Client Secret** and copy that too:
+GitHub shows it exactly once and will not show it again.
 
-1. Deploy a proxy — [sterlingwes/decap-proxy](https://github.com/sterlingwes/decap-proxy)
-   is a Worker template built for this.
-2. Create a GitHub OAuth App as above, but set the **Authorization callback
-   URL** to your worker's `/callback`, e.g.
-   `https://your-proxy.workers.dev/callback`. Give the worker the Client ID and
-   Secret as secrets.
-3. Uncomment `base_url` in `admin/config.yml` and point it at the worker:
+**2. Create the Netlify project**
+
+**Add new project → Import an existing project**, pick this repo.
+
+- Build command: none
+- Publish directory: `.`
+
+**3. Install the OAuth provider**
+
+In the new project: **Project configuration → Security → OAuth**. Under
+**Authentication Providers**, choose **Install Provider**, select **GitHub**,
+paste the Client ID and Client Secret from step 1, and save.
+
+Straight link, with your project's name in place of the placeholder:
+`https://app.netlify.com/projects/<your-project>/configuration/security#oauth`
+
+(Netlify renames these screens from time to time. If the menu reads *Access &
+security* rather than *Security*, it is the same place.)
+
+That is all. `admin/config.yml` needs no change — with no `base_url` set, Decap
+already points at `https://api.netlify.com`.
+
+### Hosting somewhere other than Netlify
+
+Netlify is only brokering the *login* above; it does not have to serve the
+site. But the OAuth provider is configured per Netlify project, so if the site
+lives elsewhere, Decap has to say which project's provider to use. That is what
+the `site_domain` option is for:
 
 ```yaml
 backend:
   name: github
   repo: nishitp2002-glitch/portfolio
   branch: main
-  base_url: https://your-proxy.workers.dev
+  site_domain: your-project.netlify.app
 ```
+
+**Unverified:** Netlify's own documentation for this feature does not say
+whether it will broker a login for a site it is not hosting, and does not
+mention Decap at all. If you want the path of least resistance, host the site
+on the same Netlify project and skip `site_domain` entirely.
+
+### If you would rather not register an OAuth app at all
+
+Two alternatives, both a bigger change than the above:
+
+- **Your own proxy instead of Netlify's** — deploy a small worker, e.g.
+  [sterlingwes/decap-proxy](https://github.com/sterlingwes/decap-proxy) on
+  Cloudflare, point the OAuth App's callback at its `/callback`, and set
+  `base_url` in `admin/config.yml` to the worker's domain. You still register a
+  GitHub OAuth App; you just host the exchange yourself.
+- **Back to Netlify Identity** — set `backend.name` to `git-gateway`, drop the
+  `repo` line, enable Identity and Git Gateway on a Netlify site, set
+  Registration to **Invite only**, and invite yourself. No OAuth app, but it
+  reintroduces a separate editor list, and the invite link needs the Netlify
+  Identity widget back on a page — it was removed from `index.html` when the
+  backend changed.
 
 ### Either way
 
 Saving in the CMS commits straight to `main`, and whatever hosts the site
 redeploys from that commit. Change `branch` in `admin/config.yml` if you deploy
 from somewhere other than `main`.
-
-**If you would rather not run or register anything,** the other route is to go
-back to Netlify Identity: set `backend.name` to `git-gateway`, drop the `repo`
-line, enable Identity + Git Gateway on a Netlify site, set Registration to
-**Invite only**, and invite yourself. That needs the Netlify Identity widget
-back on a page for the invite link to land on — it was removed from
-`index.html` when the backend changed.
 
 ---
 
