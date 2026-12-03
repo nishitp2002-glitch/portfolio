@@ -130,9 +130,11 @@ as first-person claims, so they should be true ones.
 Search for `EDIT ME` — page title, headline, positioning statement, bio and
 portrait.
 
-**Still placeholder:** the price line in the contact section
-("Projects from $X,XXX"). It is visible on the page, so replace it before
-sending the link to anyone.
+**No placeholder text is left on the page.** The contact block now carries
+only the reply time; the "Projects from $X,XXX" line was removed from all
+thirteen pages, along with the gold dot that separated the two. The
+`.contact__meta .dot` rule in `css/styles.css` is kept so a second item can
+be added back with its separator.
 
 **Note on the year:** the footer uses `Math.max(currentYear, 2027)`, so it
 shows 2027 now and follows the calendar from 2028 onward. Project years are set
@@ -368,7 +370,6 @@ back to anything. Use the git route for the real site.
 
 ### Before you go live
 
-- [ ] Replace the price line in `index.html`
 - [ ] Swap the portrait for a proper headshot if you have one
 - [ ] Check the `meta` and phase text on each case against what you actually did
 - [ ] Add a `favicon.ico` to the root
