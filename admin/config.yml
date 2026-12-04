@@ -20,26 +20,30 @@
 #
 #  GitHub's API needs a server to sign the OAuth request; the browser
 #  cannot do it alone. (Decap's serverless PKCE login is GitLab-only —
-#  the GitHub backend cannot use it.) Netlify runs that server, and is
-#  the default when base_url is absent, as it is here.
+#  the GitHub backend cannot use it.)
 #
-#  Setup, once, per README:
-#    1. GitHub OAuth App, callback https://api.netlify.com/auth/done
-#    2. A Netlify project from this repo
-#    3. Project configuration > Security > OAuth > Install Provider,
-#       with the OAuth App's Client ID and Secret
+#  When base_url is absent Decap sends the login to api.netlify.com,
+#  and Netlify's OAuth provider is configured from a Netlify project's
+#  own settings screen. This site is on Vercel, so there is no such
+#  project — hence base_url below, pointing at the two functions in
+#  api/, which run on this same deployment.
 #
-#  Hosting the site somewhere other than Netlify may additionally need
-#  site_domain: your-project.netlify.app — see the README caveat.
+#  Setup, once:
+#    1. GitHub OAuth App (github.com/settings/developers) with
+#       callback https://<this-site>/api/callback
+#    2. In Vercel > Settings > Environment Variables, add
+#       GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET from that app
+#    3. Redeploy, then sign in at /admin/
 #
-#  To run the OAuth exchange yourself instead of on Netlify, deploy a
-#  proxy (e.g. github.com/sterlingwes/decap-proxy) and set:
-#    base_url: https://your-proxy.workers.dev
+#  base_url must be the deployment's own origin. Decap builds the
+#  login URL as base_url + "/" + auth_endpoint, so these two together
+#  resolve to /api/auth.
 backend:
   name: github
   repo: nishitp2002-glitch/portfolio
   branch: main
-  # base_url: https://your-proxy.workers.dev   # option B only
+  base_url: https://portfolio-tau-seven-2r2r3tqgy6.vercel.app
+  auth_endpoint: api/auth
 
 # Editing locally needs none of the above — see the header comment.
 local_backend: true
