@@ -333,50 +333,82 @@ Change those three and the whole site shifts with them.
 
 ## Deploying
 
-It is a static site with no build step, so any host works. Because you are
-already using Netlify to broker the CMS login, deploying there too is the
-path of least resistance — one account, one project, and the CMS needs no
-extra configuration.
+A static site with no build step, so any host serves it. Config files for the
+two easiest are in the repo — `vercel.json` and `netlify.toml`. Each host
+ignores the other's file, so keeping both costs nothing.
 
-### On Netlify, from this repo
+Every path in the site is relative, so it also survives being served from a
+subdirectory.
+
+### On Vercel
+
+1. **New Project** on your Vercel dashboard, connect GitHub, pick this repo.
+2. Leave the build settings alone and click **Deploy**.
+3. You get a URL on `vercel.app`.
+4. A custom domain goes in **Settings → Domains → Add Existing**.
+
+Why step 2 is safe: there is no `package.json` and no `public/` directory
+here, so Vercel detects no framework and selects **Other** — and for Other it
+"sets the output directory as `public` if it exists or `.` (root directory of
+the project) otherwise", which is exactly right. `vercel.json` pins it anyway
+with `"framework": null` (the documented way to select Other) and
+`"outputDirectory": "."`.
+
+`buildCommand` is deliberately **not** in `vercel.json`. The docs type it as
+`string | null` but never define what `null` means for skipping a build, and
+with no `package.json` there is nothing for Vercel to infer or run. Leaving it
+out is the predictable choice.
+
+Pushes deploy themselves: "Every push to your connected branch triggers a new
+deployment automatically." The production branch defaults to `main`.
+
+### On Netlify
 
 1. **Add new project** on your Netlify team dashboard, then start from a
    remote Git repository and pick this repo.
-2. Leave the build settings as they come. `netlify.toml` already sets
-   `publish = "."` and an empty build command, and Netlify's docs are explicit
-   that "the configuration file settings override build settings specified in
-   the UI". Without that file Netlify would try to auto-detect a framework and
-   could invent a build step this site does not have.
-3. Deploy. You get a live URL ending in `netlify.app`.
-4. To replace the generated name with something readable, select **Customize**
-   under your Preview URL.
+2. Leave the build settings as they come — `netlify.toml` sets
+   `publish = "."` and an empty command, and "the configuration file settings
+   override build settings specified in the UI".
+3. Deploy. You get a URL ending in `netlify.app`.
+4. To rename it, select **Customize** under your Preview URL. A custom domain
+   goes in **Domain management**.
 
-From then on it is automatic: "future Git push updates to your repository will
-automatically trigger new deployments." So does every save in the CMS, since a
-save is a commit.
+Pushes deploy themselves here too.
 
-### A custom domain
+### Which host, and what it means for the CMS
 
-Point your own domain at the project in **Domain management**. Netlify issues
-the HTTPS certificate itself; there is nothing to buy or renew separately.
+The site itself is identical on either. The difference is only the CMS login.
 
-### Other hosts
+`admin/config.yml` sets no `base_url`, so Decap sends the GitHub OAuth
+exchange to `https://api.netlify.com` — Netlify's broker. That is a free
+service, but it is configured inside a Netlify **project**, so using it means
+having a Netlify project whether or not Netlify serves the site.
 
-Vercel, Cloudflare Pages, GitHub Pages and plain FTP all serve this fine —
-every path in the site is relative, so it survives being served from a
-subdirectory. Two caveats:
+| Hosting on | `/admin/` login |
+|---|---|
+| Netlify | Works once the OAuth provider is installed. One account, nothing else. |
+| Vercel | The site is live immediately, but `/admin/` still points at Netlify's broker. |
 
-- `netlify.toml` is ignored everywhere else. Set the publish directory to the
-  repo root yourself, and leave the build command empty.
-- The CMS login still goes through Netlify (see *Turning the CMS on*), and
-  may need `site_domain` — which is the unverified part flagged there. If the
-  site is not on Netlify, that is the piece most likely to need fiddling.
+So if the site lives on Vercel, pick one:
+
+- **Run the OAuth exchange yourself.** Deploy a small proxy — on Vercel as a
+  serverless function, or a Cloudflare Worker — then set `base_url` in
+  `admin/config.yml` to its domain. No Netlify anywhere.
+- **Keep a Netlify project just for the login.** It never serves a page; it
+  only holds the OAuth provider. You may also need `site_domain` — see the
+  caveat in *Turning the CMS on*.
+- **Skip the hosted CMS.** Edit `content/*.json` locally through
+  `npx decap-server`, which needs no login at all, and push. The live site
+  updates the same way.
+
+None of this blocks deploying. The site works on Vercel today; only `/admin/`
+waits on a decision.
 
 ### Without git, as a one-off
 
-Netlify also takes a plain drag-and-drop of the folder. Quick for showing
-someone, but it is a dead end: no automatic deploys, and the CMS cannot commit
-back to anything. Use the git route for the real site.
+Netlify takes a drag-and-drop of the folder, and Vercel has a CLI deploy.
+Quick for showing someone, but a dead end: no automatic deploys, and the CMS
+cannot commit back to anything. Use the git route for the real site.
 
 ### Before you go live
 
@@ -399,7 +431,8 @@ content/site.json     HOME PAGE CONTENT — start here
 content/cases.json    CASE STUDY CONTENT
 admin/index.html      the CMS page
 admin/config.yml      the CMS fields — must match the JSON keys
-netlify.toml          deploy settings; overrides the Netlify UI
+netlify.toml          deploy settings for Netlify
+vercel.json           deploy settings for Vercel
 css/styles.css        all styling, variables at the top
 css/cases.css         case index + detail layouts
 js/content.js         fetches the JSON, then starts the renderers
