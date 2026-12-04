@@ -279,8 +279,14 @@ with your own 2400×1500 screenshot when you get a chance.
 **The portrait.** `assets/img/portrait.jpg` is 1000×1250 (4:5, the exact
 ratio of the slot), cropped from the fourth image of the
 [@inframe.mansi](https://www.instagram.com/inframe.mansi/) Instagram post of
-10 November 2026 — 2320×2967 cropped to 1814×2267 and scaled down, plus a
-light contrast and warmth pass to sit with the palette.
+10 November 2026 — a head-and-shoulders crop, 1032×1290 from the 2320×2967
+original, plus a light contrast and warmth pass to sit with the palette.
+
+The tight crop is deliberate: it reads as a headshot and keeps the outfit
+mostly out of frame, which is as close to "formal" as a real photo gets
+without being a different photo. Note there is almost no room left to crop
+further — 1032px wide is barely above the 1000px the slot needs, and going
+tighter would mean upscaling.
 
 Two sources do **not** work for this slot, so do not reach for them: the
 Instagram *profile* picture is served at 150×150, and LinkedIn returns its
