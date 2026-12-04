@@ -277,10 +277,14 @@ that site refuses automated screenshot tools, so it was not re-shot. Replace it
 with your own 2400×1500 screenshot when you get a chance.
 
 **The portrait.** `assets/img/portrait.jpg` is 1000×1250 (4:5, the exact
-ratio of the slot), cropped and downscaled from a photo on the
+ratio of the slot), cropped from the fourth image of the
 [@inframe.mansi](https://www.instagram.com/inframe.mansi/) Instagram post of
-10 November 2026. The Instagram *profile* picture is only 150×150 and is far
-too small for this slot — the post images are the usable ones.
+10 November 2026 — 2320×2967 cropped to 1814×2267 and scaled down, plus a
+light contrast and warmth pass to sit with the palette.
+
+Two sources do **not** work for this slot, so do not reach for them: the
+Instagram *profile* picture is served at 150×150, and LinkedIn returns its
+authwall to anyone not signed in. The post images are the usable ones.
 
 It is a personal photo rather than a studio headshot. To swap it, drop any
 image of at least 1000×1250 at the same path; the about block picks it up
