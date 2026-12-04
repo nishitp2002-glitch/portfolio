@@ -42,7 +42,7 @@ backend:
   name: github
   repo: nishitp2002-glitch/portfolio
   branch: main
-  base_url: https://portfolio-tau-seven-2r2r3tqgy6.vercel.app
+  base_url: https://mansi-chaniyara.vercel.app
   auth_endpoint: api/auth
 
 # Editing locally needs none of the above — see the header comment.
