@@ -387,7 +387,7 @@
   /* ═════════ FOOTER YEAR ═════════ */
   (function year() {
     var el = $('#yr');
-    if (el) el.textContent = Math.max(new Date().getFullYear(), 2027);
+    if (el) el.textContent = new Date().getFullYear();
   })();
 
 })();
