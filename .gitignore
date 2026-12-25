@@ -26,3 +26,7 @@ dist/
 
 # ── Vercel CLI project linkage (machine-specific) ───────
 .vercel
+
+# Resume working files — kept local; the PDF carries a phone number
+/resume/
+assets/img/*.bak
